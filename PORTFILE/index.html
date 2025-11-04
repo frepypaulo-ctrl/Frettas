@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freitas Paulo Massaqui </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+    * {
+        margin:0;
+         padding:0;
+          box-sizing:border-box; font-family:'Montserrat', sans-serif;
+        }
+    body {
+        background:#0d0d0d; 
+        color:white; 
+        overflow-x:hidden; 
+        scroll-behavior:smooth;
+    }
+
+    header {
+        position:fixed;
+         width:100%;
+          top:0; 
+          z-index:1000;
+           display:flex; 
+         justify-content:space-between; 
+           align-items:center;
+            padding:20px 50px;
+             background:rgba(0,0,0,0.6);
+              transition:0.3s;
+            }
+    header.scrolled {
+        background:rgba(0,0,0,0.95);
+    }
+    header h1 {
+        font-size:28px; 
+        letter-spacing:2px;
+    }
+    nav a {
+        color:white;
+         text-decoration:none;
+          margin:0 15px;
+           font-weight:600;
+            position:relative;
+             transition:0.3s;
+            }
+    nav a.active::after, nav a:hover::after {
+        content:'';
+         position:absolute; 
+         bottom:-5px; left:0;
+          width:100%; height:2px;
+           background:#ff9800;
+            border-radius:2px;
+        }
+    
+    section {
+        position:relative;
+         width:100%;
+          min-height:100vh; 
+          display:flex; 
+          flex-direction:column;
+           align-items:center;
+            justify-content:center;
+             text-align:center; 
+             padding:100px 20px;
+            }
+    
+    .hero {
+        overflow:hidden; 
+        position:relative;
+    }
+    .hero h1 {
+        font-size:60px; 
+        letter-spacing:3px; 
+        animation:fadeInUp 2s ease forwards;
+     }
+    .hero p {
+        font-size:22px;
+         margin-top:20px; 
+         color:#ccc; 
+         animation:fadeInUp 2s 0.5s ease forwards;
+          opacity:0;
+        }
+    @keyframes fadeInUp {
+        0%{opacity:0; 
+            transform:translateY(50px);
+        }100%{
+            opacity:1; 
+            transform:translateY(0);}
+        }
+    
+    #particles-js {position:absolute; width:100%; height:100%; top:0; left:0; z-index:-1;}
+
+    /* Sobre Mim */
+    .sobre {
+        max-width:900px; 
+        text-align:center; 
+        margin-top:50px;}
+    .sobre p {
+        font-size:18px; 
+        color:#ccc; 
+        margin-bottom:20px;
+    }
+    .sobre .info {
+        display:flex; 
+        justify-content:center;
+         gap:50px; 
+         margin-top:20px;
+        }
+    .sobre .info div {
+        background:rgba(30,144,255,0.2); 
+        padding:20px; 
+        border-radius:15px;
+         flex:1;
+        }
+    .sobre .info div h3 {
+        color:#ff9800;
+        margin-bottom:10px;
+    }
+    .sobre .info div p {
+        color:white;
+    }
+    
+    /* Skills */
+    .skills {
+        display:flex; 
+        justify-content:center; 
+        gap:30px; margin-top:50px;
+    }
+    .skill {
+        width:120px; 
+        height:120px; 
+        border-radius:50%; 
+        background:rgba(59, 59, 59, 0.1); 
+        display:flex; align-items:center; 
+        justify-content:center;
+        flex-direction:column;
+        transition:0.3s;
+        }
+    .skill:hover {background:#f8910a; transform:scale(1.1);}
+    .skill h4 {margin-top:10px; font-weight:600;}
+    
+    /* Projetos */
+    .projects {
+        display:grid; 
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); 
+        gap:40px; margin-top:50px; 
+        perspective:1500px;
+    }
+    .project {
+        background:linear-gradient(145deg,#1e90ff,#ff9800); 
+        border-radius:20px; 
+        overflow:hidden; 
+        cursor:pointer; 
+        transform-style:preserve-3d; 
+        transition:transform 0.8s;
+    }
+    .project:hover {
+        transform:rotateY(15deg) 
+        rotateX(10deg) 
+        scale(1.05);
+    }
+    .project img {
+        width:100%; 
+        height:200px; 
+        object-fit:cover;
+    }
+    .project-info {
+        padding:20px; 
+        color:white;}
+    .project-info h3 {
+        font-size:22px; 
+        margin-bottom:10px;
+    }
+    .project-info p {
+        font-size:16px; 
+        color:#ddd;
+    }
+   
+    
+    /* Redes sociais */
+    .socials {
+        margin-top:50px; 
+        display:flex; 
+        gap:20px;}
+    .socials a {
+        color:white; 
+        font-size:28px; 
+        transition:0.3s;
+    }
+    .socials a:hover {
+        color:#ff9800; 
+        transform:scale(1.2);
+    }
+    
+    /* Contato */
+    .contact a {
+        display:inline-block; 
+        margin:10px; 
+        padding:12px 25px; 
+        border:2px solid #ff9800; 
+        border-radius:30px; 
+        color:#ff9800; 
+        text-decoration:none; 
+        font-weight:600; 
+        transition:0.3s;
+    }
+    .contact a:hover {
+        background:#ff9800; 
+        color:#0d0d0d;
+    }
+    
+    footer {
+        padding:20px; 
+        text-align:center; 
+        color:#888;}
+    
+    #installBtn {
+        display:none; 
+        margin-top:20px; 
+        padding:12px 30px; 
+        border:none; 
+        border-radius:30px; 
+        background:#ff9800; 
+        color:#0d0d0d; 
+        font-weight:bold; 
+        cursor:pointer; 
+        transition:0.3s;
+    }
+    #installBtn:hover {background:#e68900;}
+    
+    @media(
+        max-width:768px)
+        {header{padding:15px 20px;} 
+        .hero h1{font-size:40px;} 
+        .hero p{font-size:18px;} 
+        .sobre .info {flex-direction:column; gap:20px;}}
+
+
+    .fred{
+        width: 170px;
+        margin-top: 3%;
+        animation:fadeInUp 2s 1s ease forwards;
+        opacity:0;
+        border-radius: 15px;
+        border: 2px solid #e68900;
+         
+        
+    }
+ 
+
+    .freitas{
+        padding-top: 1%;
+        animation:fadeInUp 2s 2s ease forwards;
+        opacity: 0;
+    }
+
+    .wordflix{
+        
+        color: white;
+    }
+  
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Freitas P. Massaqui</h1>
+    <nav>
+        <a href="#hero" class="active">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+    </nav>
+    <button id="installBtn">Instalar App</button>
+</header>
+
+<section id="hero" class="hero">
+    <div id="particles-js"></div>
+    <h1>Bem-vindo </h1>
+    <p>Sou Freitas Paulo Massqui, criador de experiências digitais inovadoras e progamador de websites </p>
+    <img src="img/FREITAS.jpg" class="fred" >
+    <h1 class="freitas">Freitas Paulo Massaqui</h1>
+</section>
+
+<section id="sobre">
+    <h2>Sobre Mim</h2>
+    <div class="sobre">
+        <p>Nascido  em Luanda/Angola aos 12 de maio de 2010 , cresceu no município do Kilamba-Kiaxi barrio Victória Certa <br>Começou sua vida de programador aos seu 13 anos de idade. <br>
+            e também é conhecido como compossitor  de música.
+        <div class="info">
+            <div><h3>Experiência</h3><p>2+ anos em desenvolvimento web e design digital.</p></div>
+            <div><h3>Interesses</h3><p>Tecnologia, UX/UI, Inteligência Artificial e Futurismo.</p></div>
+            
+        </div>
+        <div class="skills">
+            <div class="skill"><i class="fab fa-html5 fa-2x"></i><h4>HTML5</h4></div>
+            <div class="skill"><i class="fab fa-css3-alt fa-2x"></i><h4>CSS3</h4></div>
+            <div class="skill"><i class="fab fa-js fa-2x"></i><h4>JavaScript</h4></div>
+        </div>
+    </div>
+</section>
+
+<section id="projetos">
+    <h2>Projectos</h2>
+    <div class="projects">
+        <div class="project">
+            <img src="img/FB_IMG_17611296396771894.jpg" alt="Wordflix ">
+            <div class="project-info">
+                <h3>Wordflix</h3>
+                <p>Uma plataforma que ajuda  as pessoas a  melhorar no seu conhecimento como culturas gerais,Emprender,tecnologia,etc.</p><br>
+                Link: <a href="project/WordFlix/wordflix.html" class="wordflix">Wordflix.com</a>
+            </div>
+        </div>
+        <div class="project">
+            <img src="img/FB_IMG_17611297216439816.jpg" alt="Projeto 2">
+            <div class="project-info">
+                <h3>Projeto 2</h3>
+                <p>Dashboard de dados interativo, design minimalista e moderno.</p>
+            </div>
+        </div>
+        <div class="project">
+            <img src="img/FB_IMG_17456091673415200.jpg" alt="Projeto 3">
+            <div class="project-info">
+                <h3>Projeto 3</h3>
+                <p>Aplicativo web responsivo com animações 3D e efeitos cinematográficos.</p>
+            </div>
+        </div>
+          <div class="project">
+            <img src="img/FB_IMG_17456091673415200.jpg" alt="Projeto 3">
+            <div class="project-info">
+                <h3>Projeto 3</h3>
+                <p>Aplicativo web responsivo com animações 3D e efeitos cinematográficos.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contato">
+    <h2>Contato & Redes Sociais</h2>
+    <div class="socials">
+
+        
+        
+      
+    </div>
+    <div class="contact">
+        
+        <a href="mailto:frepypaulo@gmail.com">Email</a>
+        <a href="https://www.Instagram.com" target="_blank">Instragam</a>
+        <a href="https://facebook.com" target="_blank">Facebook</a>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 Freitas Paulo Massqui . Todos os direitos reservados.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+    // Partículas dinâmicas
+    particlesJS("particles-js", {
+        "particles": {
+            "number":{"value":80,"density":{"enable":true,"value_area":800}},
+            "color":{"value":"#ffffff"},
+            "shape":{"type":"circle"},
+            "opacity":{"value":0.5,"random":true},
+            "size":{"value":3,"random":true},
+            "line_linked":{"enable":true,"distance":150,"color":"#ffffff","opacity":0.4,"width":1},
+            "move":{"enable":true,"speed":2,"direction":"none","random":false,"straight":false,"out_mode":"out"}
+        },
+        "interactivity":{"detect_on":"canvas","events":{"onhover":{"enable":true,"mode":"repulse"},"onclick":{"enable":true,"mode":"push"}}}
+    });
+
+    // Scroll suave e menu ativo
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 150;
+            if(pageYOffset >= sectionTop) current = section.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('href') === '#' + current) link.classList.add('active');
+        });
+        document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // PWA - botão instalar
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = 'inline-block';
+    });
+    installBtn.addEventListener('click', async () => {
+        installBtn.style.display = 'none';
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(choice => {deferredPrompt=null;});
+    });
+</script>
+</body>
+</html>
